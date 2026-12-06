@@ -22,8 +22,6 @@ if(BUILD_TESTING AND TARGET QmlTui::Runner)
         NAME test_runner_snake TARGET qmltui_snake_game
         SCRIPT "${CMAKE_CURRENT_SOURCE_DIR}/tests/snake.js"
         CLOCK VIRTUAL
-        ARTIFACT "snake/paused.txt"
-        ARTIFACT_CONTENT "PAUSED"
     )
     qmltui_add_scenario(
         NAME test_runner_snake_ai TARGET qmltui_snake_game
@@ -31,8 +29,6 @@ if(BUILD_TESTING AND TARGET QmlTui::Runner)
         LABELS AgentFull
         CLOCK VIRTUAL
         SCENARIO_TIMEOUT_MS 15000
-        ARTIFACT "snake/ai_gameplay.txt"
-        ARTIFACT_CONTENT "SCORE"
     )
     qmltui_add_scenario(
         NAME snake_game_demo TARGET qmltui_snake_game

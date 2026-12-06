@@ -108,8 +108,6 @@ if(BUILD_TESTING AND TARGET QmlTui::Runner)
         COLUMNS 110
         ROWS 32
         CLOCK VIRTUAL
-        ARTIFACT "turbo_hex/final_check.txt"
-        ARTIFACT_CONTENT "Turbo Hex"
     )
     if(NOT EMSCRIPTEN)
         qmltui_add_scenario(

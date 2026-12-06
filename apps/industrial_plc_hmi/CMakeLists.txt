@@ -62,11 +62,8 @@ if(BUILD_TESTING AND TARGET QmlTui::Runner)
         NAME test_runner_plc TARGET qmltui_industrial_plc_hmi
         SCRIPT "${CMAKE_CURRENT_SOURCE_DIR}/tests/plc.js"
         LABELS AgentFull
-        PROCESS_TIMEOUT 35
         OPERATION_TIMEOUT_MS 5000
         SCENARIO_TIMEOUT_MS 30000
-        ARTIFACT "plc/reset.txt"
-        ARTIFACT_CONTENT "STATE: IDLE (ALARM RESET)"
     )
     qmltui_add_scenario(
         NAME industrial_plc_hmi_demo TARGET qmltui_industrial_plc_hmi

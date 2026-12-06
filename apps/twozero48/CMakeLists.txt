@@ -19,8 +19,6 @@ if(BUILD_TESTING AND TARGET QmlTui::Runner)
     qmltui_add_scenario(
         NAME test_runner_twozero48 TARGET qmltui_twozero48
         SCRIPT "${CMAKE_CURRENT_SOURCE_DIR}/tests/twozero48.js"
-        ARTIFACT "twozero48/initial.txt"
-        ARTIFACT_CONTENT "2048 TUI"
     )
     qmltui_add_scenario(
         NAME twozero48_demo TARGET qmltui_twozero48

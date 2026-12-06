@@ -26,6 +26,7 @@ Useful CMake options:
 - `-DFETCHCONTENT_SOURCE_DIR_QMLTUI_CHARTS=/path/to/charts`: build against a local `QmlTui.Charts` checkout (a sibling `../charts` directory is auto-detected when present).
 - `-DFETCHCONTENT_SOURCE_DIR_QMLTUI_TVISION=/path/to/tvision`: build `turbo_hex` against a local `QmlTui.TVision` checkout (a sibling `../tvision` directory is auto-detected when present).
 - `-DFETCHCONTENT_SOURCE_DIR_QMLTUI_PTYVIEW=/path/to/ptyview`: build `file_manager` against a local `QmlTui.PtyView` checkout (a sibling `../ptyview` directory is auto-detected when present on Linux and macOS).
+- `-DFETCHCONTENT_SOURCE_DIR_QMLTUI_IMAGE=/path/to/image`: build `file_manager` and `qtape` against a local `QmlTui.Image` checkout (a sibling `../image` directory is auto-detected when present).
 - `-DQMLTUI_BUILD_MARKDOWN_VIEWER=OFF`: skip building the `markdown_viewer` showcase target.
 - `-DQMLTUI_BUILD_TURBO_HEX=OFF`: skip fetching `QmlTui.TVision` at configure time.
 - `ctest --test-dir build -L Demo --output-on-failure`: record `.cast` and `.gif` previews into `docs/assets/casts/` (requires [`agg`](https://github.com/asciinema/agg) in `PATH` or `~/.cargo/bin` for GIF conversion).
@@ -38,12 +39,6 @@ Interactive coding-agent session using `Terminal.Inline`, `Scrollback`, [`QmlTui
 
 ![agent_stream showcase](docs/assets/casts/agent_stream.gif)
 
-### [audio_player](apps/audio_player/)
-
-Winamp-inspired terminal audio player with a 24-band FFT spectrum analyzer, Braille stereo oscilloscope, playlist editor, ANSI skins, and a procedural synthwave album.
-
-![audio_player showcase](docs/assets/casts/audio_player.gif)
-
 ### [container_fleet](apps/container_fleet/)
 
 Container fleet dashboard with `TableView` column sorting, status filter tabs, live search, CPU sparklines, and a streaming log drawer.
@@ -52,7 +47,7 @@ Container fleet dashboard with `TableView` column sorting, status filter tabs, l
 
 ### [file_manager](apps/file_manager/)
 
-Three-column Miller file manager with [`QmlTui.Markdown`](https://github.com/qmltui/markdown) previews (`MdView` for Markdown files and `SyntaxHighlighter` for source code), asynchronous image/SVG/PDF rendering, live filtering, and an embedded [`QmlTui.PtyView`](https://github.com/qmltui/ptyview) shell drawer.
+Three-column Miller file manager with [`QmlTui.Markdown`](https://github.com/qmltui/markdown) previews (`MdView` for Markdown files and `SyntaxHighlighter` for source code), asynchronous [`QmlTui.Image`](https://github.com/qmltui/image) / SVG / PDF rendering, live filtering, and an embedded [`QmlTui.PtyView`](https://github.com/qmltui/ptyview) shell drawer.
 
 ![file_manager showcase](docs/assets/casts/file_manager.gif)
 
@@ -79,6 +74,12 @@ Multi-stage `Terminal.Inline` package installer (`qpm`) with an interactive tran
 Real-time vector plotting dashboard built on [`QmlTui.Charts`](https://github.com/qmltui/charts) (`ChartView` with interactive crosshair inspection, `ValueAxis`, `ReferenceLine`, and Braille `LineSeries`) for waveforms (sine, square, triangle, sawtooth), frequency/noise modulation, and closed XY Lissajous orbits.
 
 ![plotting_dashboard showcase](docs/assets/casts/plotting_dashboard.gif)
+
+### [qtape](apps/qtape/)
+
+Offline-first, Winamp-inspired terminal audio player and studio metering workbench with a 24-band FFT spectrum analyzer, EBU R128 LUFS and phase correlation metering, Braille stereo/phosphor/radial/XY goniometer oscilloscopes, spectrogram waterfall, 10-band PCM equalizer, live system-audio loopback monitor, local `.lrc` lyrics, [`QmlTui.Image`](https://github.com/qmltui/image) album art, Shade Mode for `tmux`, and an audible procedural synth album.
+
+![qtape showcase](docs/assets/casts/qtape.gif)
 
 ### [qtop](apps/qtop/)
 

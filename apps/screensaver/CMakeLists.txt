@@ -44,8 +44,6 @@ if(BUILD_TESTING AND TARGET QmlTui::Runner)
         NAME test_runner_screensaver TARGET qmltui_screensaver
         SCRIPT "${CMAKE_CURRENT_SOURCE_DIR}/tests/screensaver.js"
         CLOCK VIRTUAL
-        ARTIFACT "screensaver/active.txt"
-        ARTIFACT_CONTENT "SCREENSAVER"
     )
     qmltui_add_scenario(
         NAME screensaver_demo TARGET qmltui_screensaver

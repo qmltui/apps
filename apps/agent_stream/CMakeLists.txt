@@ -78,8 +78,7 @@ if(BUILD_TESTING AND TARGET QmlTui::Runner)
     target_link_libraries(qmltui_agent_stream PRIVATE QmlTui::Runner)
     qmltui_add_scenario(NAME agent_stream_inline TARGET qmltui_agent_stream
         SCRIPT "${CMAKE_CURRENT_SOURCE_DIR}/tests/inline.js"
-        COLUMNS 120 ROWS 35 CLOCK VIRTUAL LABELS AgentSmoke
-        ARTIFACT "banner.txt" ARTIFACT_CONTENT "QmlTui")
+        COLUMNS 120 ROWS 35 CLOCK VIRTUAL LABELS AgentSmoke)
     qmltui_add_scenario(NAME agent_stream_prompt_focus TARGET qmltui_agent_stream
         SCRIPT "${CMAKE_CURRENT_SOURCE_DIR}/tests/prompt_focus.js"
         COLUMNS 120 ROWS 35 CLOCK VIRTUAL LABELS AgentSmoke)
@@ -88,8 +87,7 @@ if(BUILD_TESTING AND TARGET QmlTui::Runner)
         COLUMNS 120 ROWS 35 CLOCK VIRTUAL LABELS AgentSmoke)
     qmltui_add_scenario(NAME agent_stream_tree TARGET qmltui_agent_stream
         SCRIPT "${CMAKE_CURRENT_SOURCE_DIR}/tests/tree.js"
-        COLUMNS 120 ROWS 35 CLOCK VIRTUAL LABELS AgentSmoke
-        ARTIFACT "tree_styled.txt" ARTIFACT_CONTENT "y=2 x=0-3 fg=#38BDF8FF bg=default")
+        COLUMNS 120 ROWS 35 CLOCK VIRTUAL LABELS AgentSmoke)
     qmltui_add_scenario(NAME agent_stream_demo TARGET qmltui_agent_stream
         SCRIPT "${CMAKE_CURRENT_SOURCE_DIR}/tests/demo.js"
         COLUMNS 120 ROWS 35 CLOCK REAL

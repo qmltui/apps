@@ -2,8 +2,8 @@ set_source_files_properties(qml/Theme.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 
 find_package(Qt6 6.8 OPTIONAL_COMPONENTS Gui Svg Pdf QUIET)
 
-if(NOT TARGET Qt6::Gui)
-    message(STATUS "Skipping file_manager: Qt6::Gui not found")
+if(NOT TARGET Qt6::Gui OR NOT TARGET QmlTui::Image)
+    message(STATUS "Skipping file_manager: Qt6::Gui or QmlTui::Image not found")
     return()
 endif()
 
@@ -21,8 +21,16 @@ else()
     list(APPEND _file_manager_deps
         TARGET QmlTui::Core
         TARGET QmlTui::Controls
-        TARGET QmlTui::Image
     )
+endif()
+get_target_property(_image_is_imported QmlTui::Image IMPORTED)
+if(_image_is_imported)
+    list(APPEND _file_manager_deps QmlTui.Image)
+    if(QmlTuiImage_QML_IMPORT_PATH)
+        list(APPEND _file_manager_deps IMPORT_PATH "${QmlTuiImage_QML_IMPORT_PATH}")
+    endif()
+else()
+    list(APPEND _file_manager_deps TARGET QmlTuiImage)
 endif()
 
 qt_add_executable(qmltui_file_manager src/main.cpp)

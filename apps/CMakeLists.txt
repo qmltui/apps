@@ -61,13 +61,37 @@ if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin" AND NOT TARGET QmlTui::PtyView AND N
     FetchContent_MakeAvailable(qmltui_ptyview)
 endif()
 
+find_package(Qt6 6.8 QUIET OPTIONAL_COMPONENTS Gui Network)
+if(TARGET Qt6::Gui AND TARGET Qt6::Network AND NOT TARGET QmlTui::Image AND NOT TARGET QmlTuiImage)
+    include(FetchContent)
+    set(QMLTUI_IMAGE_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+    set(QMLTUI_IMAGE_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+    set(_default_image_dir "${PROJECT_SOURCE_DIR}/../image")
+    if(NOT FETCHCONTENT_SOURCE_DIR_QMLTUI_IMAGE AND EXISTS "${_default_image_dir}/CMakeLists.txt")
+        FetchContent_Declare(
+            qmltui_image
+            SOURCE_DIR "${_default_image_dir}"
+        )
+    else()
+        FetchContent_Declare(
+            qmltui_image
+            GIT_REPOSITORY https://github.com/qmltui/image.git
+            GIT_TAG main
+            GIT_SHALLOW TRUE
+        )
+    endif()
+    FetchContent_MakeAvailable(qmltui_image)
+endif()
+
 add_subdirectory(agent_stream)
 add_subdirectory(container_fleet)
 add_subdirectory(package_manager)
 if(QMLTUI_ENABLE_PRIVATE_QT)
     add_subdirectory(industrial_plc_hmi)
 endif()
-add_subdirectory(audio_player)
+if(NOT EMSCRIPTEN)
+    add_subdirectory(qtape)
+endif()
 add_subdirectory(plotting_dashboard)
 # /proc readers and Linux system providers: POSIX only.
 if(UNIX AND NOT EMSCRIPTEN)

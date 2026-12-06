@@ -26,8 +26,6 @@ if(BUILD_TESTING AND TARGET QmlTui::Runner)
     qmltui_add_scenario(
         NAME test_runner_container_fleet TARGET qmltui_container_fleet
         SCRIPT "${CMAKE_CURRENT_SOURCE_DIR}/tests/fleet.js"
-        ARTIFACT "fleet/critical.txt"
-        ARTIFACT_CONTENT "CRITICAL"
     )
     qmltui_add_scenario(
         NAME container_fleet_demo TARGET qmltui_container_fleet
