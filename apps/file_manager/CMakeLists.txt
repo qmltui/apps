@@ -12,10 +12,11 @@ set(_file_manager_deps
         TARGET QmlTuiMarkdown
         TARGET QmlTuiPtyView
 )
+set(_file_manager_import_paths)
 get_target_property(_qmltui_is_imported QmlTui::Core IMPORTED)
 if(_qmltui_is_imported)
     if(QmlTui_QML_IMPORT_PATH)
-        list(APPEND _file_manager_deps IMPORT_PATH "${QmlTui_QML_IMPORT_PATH}")
+        list(APPEND _file_manager_import_paths "${QmlTui_QML_IMPORT_PATH}")
     endif()
 else()
     list(APPEND _file_manager_deps
@@ -27,10 +28,14 @@ get_target_property(_image_is_imported QmlTui::Image IMPORTED)
 if(_image_is_imported)
     list(APPEND _file_manager_deps QmlTui.Image)
     if(QmlTuiImage_QML_IMPORT_PATH)
-        list(APPEND _file_manager_deps IMPORT_PATH "${QmlTuiImage_QML_IMPORT_PATH}")
+        list(APPEND _file_manager_import_paths "${QmlTuiImage_QML_IMPORT_PATH}")
     endif()
 else()
     list(APPEND _file_manager_deps TARGET QmlTuiImage)
+endif()
+if(_file_manager_import_paths)
+    list(REMOVE_DUPLICATES _file_manager_import_paths)
+    list(APPEND _file_manager_deps IMPORT_PATH ${_file_manager_import_paths})
 endif()
 
 qt_add_executable(qmltui_file_manager src/main.cpp)
